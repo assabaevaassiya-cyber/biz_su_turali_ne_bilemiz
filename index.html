@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087eb8">
+<title>Су әлеміне саяхат — 2-сынып</title>
+<style>
+:root{--blue:#087eb8;--deep:#075985;--sky:#eaf8ff;--ink:#15324b;--muted:#5d7589;--green:#16834a;--red:#c0394b;--gold:#f4b942;--card:#fff;--line:#d7eaf4;--shadow:0 12px 32px #07598518}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(160deg,#dff5ff 0%,#f5fbff 48%,#e6f8f1 100%);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #f4b942;outline-offset:3px}
+.wrap{max-width:1050px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--deep)}.brand .drop{font-size:34px;filter:drop-shadow(0 4px 4px #087eb833)}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:11px 16px;border-radius:14px;background:#e6f5fc;color:var(--deep);font-weight:800;border:1px solid #c6e5f4}.btn.primary{background:linear-gradient(135deg,#0c91ca,#086ca8);color:white;box-shadow:0 6px 14px #087eb833}.btn.gold{background:#fff3ce;color:#815500;border:1px solid #f2d88b}.btn.small{padding:8px 11px;font-size:14px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{background:linear-gradient(130deg,#087eb8,#20b6d4 60%,#65d4ca);color:white;border-radius:28px;padding:28px;display:grid;grid-template-columns:1.4fr .8fr;gap:15px;box-shadow:var(--shadow);overflow:hidden;position:relative}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:8px 0}.hero p{font-size:17px;max-width:620px;line-height:1.5}.hero-art{font-size:clamp(100px,18vw,170px);display:grid;place-items:center;text-shadow:0 12px 18px #034b7655;animation:float 3s ease-in-out infinite}.eyebrow{font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.9;font-size:12px}.hero .btn{margin:5px 8px 0 0}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}@keyframes pop{0%{transform:scale(.85);opacity:.3}100%{transform:scale(1);opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat,.panel,.stage,.gamebox{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.stat{padding:13px;text-align:center}.stat b{display:block;font-size:22px;color:var(--deep)}.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.progress{height:10px;background:#d8edf7;border-radius:20px;overflow:hidden;margin:8px 0 14px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#11a6d1,#35c68b);width:0;transition:width .35s}
+.stage-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stage{padding:14px;text-align:left;display:flex;gap:10px;align-items:center;color:var(--ink);transition:.2s}.stage:hover{transform:translateY(-2px)}.stage.active{border:2px solid var(--blue);background:#effaff}.stage.done{background:#effaf3;border-color:#b9e7c8}.stage .ico{font-size:28px}.stage strong{display:block;font-size:14px}.stage small{color:var(--muted)}
+.gamebox{padding:clamp(16px,3vw,28px);margin-top:12px}.gamehead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pill{padding:7px 11px;border-radius:30px;background:#eaf7fd;color:var(--deep);font-size:13px;font-weight:800}.gamebox h2{font-size:clamp(23px,4vw,32px);margin:18px 0 8px}.question{font-size:19px;line-height:1.45;font-weight:750}.hint{color:var(--muted);font-size:14px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:18px 0}.answer{padding:16px;border-radius:16px;background:#f2f9fd;border:2px solid #dceef6;text-align:left;font-weight:750;color:var(--ink);min-height:65px;display:flex;align-items:center;gap:10px}.answer:hover{border-color:#80c9e7;background:#e9f8ff}.answer .letter{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#d7f0fc;color:var(--deep);flex-shrink:0}.answer.correct{border-color:#46b878;background:#eaf9ef}.answer.wrong{border-color:#e27b84;background:#fff0f0}.feedback{padding:13px 15px;border-radius:14px;margin:10px 0;font-weight:700;animation:pop .2s}.feedback.ok{background:#e9f8ef;color:#176a3a}.feedback.no{background:#fff1e8;color:#8b4a16}
+.footer-controls{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px}.hidden{display:none!important}.panel{padding:18px;margin:14px 0}.panel h3{margin:0 0 12px}.panel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:var(--muted)}input,select{padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink)}
+.overlay{position:fixed;inset:0;background:#062d46a8;display:grid;place-items:center;padding:16px;z-index:10}.modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:white;border-radius:24px;padding:22px;box-shadow:0 20px 70px #001e35aa}.modal h2{margin-top:0}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{font-size:22px;background:#edf6fa;border-radius:50%;width:38px;height:38px;color:var(--deep)}.rule{padding:10px 0;border-bottom:1px solid #e7f0f5}.end{text-align:center;padding:25px}.end .big{font-size:80px}.end h2{color:var(--deep)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{background:#eff8fc}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-art{position:absolute;right:12px;bottom:2px;opacity:.23;font-size:130px}.hero-copy{position:relative;z-index:1}.stage-list{grid-template-columns:repeat(2,1fr)}.answers{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px 5px}.panel-grid{grid-template-columns:1fr}.top{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="drop">💧</span><span>БІЛІМДІ БАЛА<br><small>Танымдық ойын</small></span></div>
+    <div class="top-actions">
+      <button class="btn small" id="rulesBtn">📖 Ереже</button>
+      <button class="btn small" id="soundBtn">🔊 Дыбыс: қосулы</button>
+      <button class="btn small" id="teacherBtn">🎓 Мұғалім</button>
+    </div>
+  </header>
+
+  <section id="home">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">2-СЫНЫП • ЖАРАТЫЛЫСТАНУ</div>
+        <h1>СУ ӘЛЕМІНЕ<br>САЯХАТ</h1>
+        <p>Мөлдір тамшыға көмектесіп, судың құпияларын аш! Алты қызықты кезеңнен өтіп, нағыз су білгірі атан!</p>
+        <button class="btn gold" id="startBtn">🚀 ОЙЫНДЫ БАСТАУ</button>
+        <button class="btn" id="homeRulesBtn">📘 ОЙЫН ЕРЕЖЕСІ</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">💧</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>ҚЫЗЫҚТЫ КЕЗЕҢ</span></div>
+      <div class="stat"><b>05:00</b><span>БАСТАПҚЫ УАҚЫТ</span></div>
+      <div class="stat"><b>6 ⭐</b><span>ЖИНАУҒА БОЛАТЫН ҰПАЙ</span></div>
+    </div>
+    <div class="panel">
+      <h3>🧭 Саяхат картасы</h3>
+      <div class="stage-list" id="homeStages"></div>
+    </div>
+  </section>
+
+  <section id="play" class="hidden">
+    <div class="gamehead">
+      <button class="btn small" id="menuBtn">🏠 Мәзір</button>
+      <span class="pill" id="stagePill">Кезең: 1/6</span>
+      <span class="pill" id="scorePill">⭐ Ұпай: 0/6</span>
+      <span class="pill" id="timerPill">⏱️ 05:00</span>
+    </div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="stage-list" id="playStages"></div>
+    <div class="gamebox" id="gamebox">
+      <div class="gamehead"><span class="pill" id="stageLabel">1-КЕЗЕҢ</span><span class="pill">💧 Мөлдір тамшының тапсырмасы</span></div>
+      <h2 id="stageTitle"></h2>
+      <p class="question" id="question"></p>
+      <p class="hint" id="hint">Дұрыс жауапты таңда!</p>
+      <div class="answers" id="answers"></div>
+      <div id="feedback" class="hidden"></div>
+      <div class="footer-controls">
+        <button class="btn" id="prevBtn">← Алдыңғы</button>
+        <button class="btn primary" id="nextBtn" disabled>Келесі кезең →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="gamebox hidden"></section>
+  <section id="teacherPanel" class="panel hidden">
+    <div class="modal-head"><h3>🎓 Мұғалім панелі</h3><button class="close" id="teacherClose">×</button></div>
+    <p class="hint">Сабақ барысын басқару және оқушы нәтижесін қарау.</p>
+    <div class="panel-grid">
+      <button class="btn" data-time="180">⏱️ 3 минут</button>
+      <button class="btn" data-time="240">⏱️ 4 минут</button>
+      <button class="btn" data-time="300">⏱️ 5 минут</button>
+      <button class="btn" data-time="600">⏱️ 10 минут</button>
+      <button class="btn" id="pauseBtn">⏸️ Тоқтату</button>
+      <button class="btn" id="resumeBtn">▶️ Жалғастыру</button>
+      <button class="btn" id="restartBtn">🔄 Ойынды қайта бастау</button>
+      <button class="btn" id="showAnswerBtn">👁️ Дұрыс жауапты көрсету</button>
+      <button class="btn" id="hideAnswerBtn">🙈 Жауапты жасыру</button>
+      <button class="btn" id="fullBtn">⛶ Толық экран</button>
+      <button class="btn" id="csvBtn">📥 Нәтижені CSV жүктеу</button>
+      <button class="btn" id="clearBtn">🗑️ Нәтижелерді тазарту</button>
+    </div>
+    <div class="field" style="margin-top:14px">Дыбыс деңгейі <input id="volume" type="range" min="0" max="1" step=".1" value=".5"></div>
+    <p class="hint">Пернетақта: M — мұғалім панелі, Esc — терезені жабу.</p>
+    <h3>📊 Соңғы ойын нәтижелері</h3>
+    <div class="tablewrap"><table><thead><tr><th>Күні</th><th>Ұпай</th><th>Уақыт</th><th>Дұрыс жауап</th></tr></thead><tbody id="history"></tbody></table></div>
+  </section>
+  <footer>💧 Суды қорға — тіршілікті қорға! • 2-сыныпқа арналған танымдық ойын</footer>
+</div>
+
+<div class="overlay hidden" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">Ойын ережесі</h2><button class="close" id="modalClose">×</button></div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const stages=[
+ {icon:"☀️",name:"Күнді оят!",title:"1-кезең. Күнді оят!",q:"Күннің жылуы табиғаттағы суға қалай әсер етеді?",a:["Суды жылытады","Суды тасқа айналдырады","Суды бояйды","Суды жоғалтады"],correct:0,why:"Күн су мен жер бетін жылытады. Күн жылуы табиғаттағы су қозғалысына көмектеседі.",tip:"Күннің жылы сәулесін есіңе түсір."},
+ {icon:"🧊",name:"Судың күйлері",title:"2-кезең. Судың үш күйі",q:"Мұз — судың қандай күйі?",a:["Сұйық күйі","Қатты күйі","Газ күйі","Жылы күйі"],correct:1,why:"Мұз — судың қатты күйі. Су сұйық, мұз қатты, ал су буы газ күйінде болады.",tip:"Мұзды қолыңа ұстасаң, қандай болады?"},
+ {icon:"💦",name:"Таза су",title:"3-кезең. Судың қасиеттері",q:"Таза судың дұрыс қасиетін таңда.",a:["Түсі бар, иісі бар","Тәтті және қою","Түссіз, иіссіз, мөлдір","Әрқашан көк түсті"],correct:2,why:"Таза су түссіз, иіссіз және мөлдір болады. Судың дәмін белгісіз жерден келгенде татуға болмайды.",tip:"Мөлдір стақандағы суды елестет."},
+ {icon:"🌊",name:"Су көздері",title:"4-кезең. Су көздерін тап!",q:"Табиғи су көзі қайсысы?",a:["Өзен","Ойыншық мәшине","Дәптер","Үстел"],correct:0,why:"Өзен — табиғи су көзі. Көл, теңіз, бұлақ та су көздеріне жатады.",tip:"Табиғатта ағып жататын суды ойла."},
+ {icon:"🌱",name:"Судың пайдасы",title:"5-кезең. Су не үшін қажет?",q:"Өсімдіктерге су не үшін қажет?",a:["Ұшу үшін","Өсуі үшін","Сөйлесу үшін","Түсін өзгерту үшін"],correct:1,why:"Өсімдіктер су арқылы тіршілік етеді және өседі. Адамдар мен жануарларға да су қажет.",tip:"Су құйылған гүл мен сусыз гүлді салыстыр."},
+ {icon:"🚰",name:"Суды қорға!",title:"6-кезең. Суды үнемде!",q:"Тісті тазалағанда суды қалай үнемдейміз?",a:["Кранды ашық қалдырамыз","Суды еденге ағызамыз","Кранды қажет кезде ғана ашамыз","Суды ойынға шашамыз"],correct:2,why:"Тіс тазалағанда кранды жауып қою суды үнемдейді. Әр тамшы маңызды!",tip:"Суды босқа ағызбау керек."}
+];
+let current=0,score=0,answered={},seconds=300,timer=null,paused=false,sound=true,volume=.5,gameStarted=false,startAt=0,results=[];
+const $=id=>document.getElementById(id);
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function show(section){["home","play","result"].forEach(x=>$(x).classList.toggle("hidden",x!==section));}
+function playTone(ok=true){if(!sound||volume===0)return;try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=ok?660:220;g.gain.value=volume*.12;o.start();o.stop(ctx.currentTime+.16);o.onended=()=>ctx.close()}catch(e){}}
+function makeStages(target){$(target).innerHTML=stages.map((s,i)=>`<button class="stage ${i===current&&gameStarted?"active":""} ${answered[i]?"done":""}" data-stage="${i}"><span class="ico">${answered[i]?"✅":s.icon}</span><span><strong>${i+1}. ${s.name}</strong><small>${answered[i]?"Орындалды":"Тапсырма"}</small></span></button>`).join("");$(target).querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>{let n=+b.dataset.stage;if(n===current||answered[n]||!gameStarted)return; if(n<=current){current=n;renderQuestion()}})}
+function updateStats(){$("stagePill").textContent=`Кезең: ${current+1}/6`;$("scorePill").textContent=`⭐ Ұпай: ${score}/6`;$("timerPill").textContent="⏱️ "+fmt(seconds);$("progressBar").style.width=(Object.keys(answered).length/6*100)+"%";makeStages("playStages")}
+function renderQuestion(){let s=stages[current];$("stageLabel").textContent=`${current+1}-КЕЗЕҢ`; $("stageTitle").textContent=s.title;$("question").textContent=s.q;$("hint").textContent="💡 "+s.tip;$("feedback").className="hidden";$("feedback").textContent="";$("answers").innerHTML=s.a.map((a,i)=>`<button class="answer" data-answer="${i}"><span class="letter">${"ABCD"[i]}</span>${a}</button>`).join("");$("answers").querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>choose(+b.dataset.answer));$("nextBtn").disabled=!answered[current];$("nextBtn").textContent=current===5?"Нәтижені көру 🏆":"Келесі кезең →";$("prevBtn").disabled=current===0;updateStats();if(answered[current])showCorrect(false)}
+function choose(i){if(answered[current])return;let s=stages[current],ok=i===s.correct;answered[current]={choice:i,ok};if(ok)score++;playTone(ok);$("answers").querySelectorAll(".answer").forEach((b,n)=>{b.disabled=true;if(n===s.correct)b.classList.add("correct");if(n===i&&!ok)b.classList.add("wrong")});$("feedback").className="feedback "+(ok?"ok":"no");$("feedback").innerHTML=(ok?"🎉 Дұрыс жауап! Жарайсың! ":"🙂 Бұл жолы дұрыс болмады. ")+s.why;$("nextBtn").disabled=false;updateStats()}
+function showCorrect(show){let s=stages[current];$("answers").querySelectorAll(".answer").forEach((b,i)=>{b.classList.toggle("correct",show&&i===s.correct);if(show)b.disabled=true});if(show){$("feedback").className="feedback ok";$("feedback").textContent="Дұрыс жауап: "+s.a[s.correct]+" — "+s.why}}
+function begin(){clearInterval(timer);current=0;score=0;answered={};seconds=300;paused=false;gameStarted=true;startAt=Date.now();show("play");renderQuestion();timer=setInterval(tick,1000)}
+function tick(){if(paused||!gameStarted)return;seconds--; $("timerPill").textContent="⏱️ "+fmt(seconds);if(seconds<=0){clearInterval(timer);$("modalTitle").textContent="⏰ Уақыт аяқталды";$("modalContent").innerHTML='<p>Белгіленген уақыт аяқталды. Ойынды жалғастыруға немесе нәтижені қорытындылауға болады.</p><button class="btn primary" id="addTime">▶️ Тағы 2 минут</button> <button class="btn gold" id="finishNow">🏁 Қорытындылау</button>';openModal();$("addTime").onclick=()=>{seconds=120;paused=false;closeModal();timer=setInterval(tick,1000)};$("finishNow").onclick=()=>{closeModal();finish()}}}
+function next(){if(!answered[current])return;if(current<5){current++;renderQuestion()}else finish()}
+function finish(){clearInterval(timer);gameStarted=false;let elapsed=Math.max(0,300-seconds),correct=Object.values(answered).filter(x=>x.ok).length;let record={date:new Date().toLocaleString("kk-KZ"),score:score,time:fmt(elapsed),correct};results.unshift(record);try{localStorage.setItem("waterGameResults",JSON.stringify(results))}catch(e){}$("result").innerHTML=`<div class="end"><div class="big">${score===6?"🏆":score>=4?"🌟":"💧"}</div><div class="eyebrow">САЯХАТ АЯҚТАЛДЫ</div><h2>${score===6?"Керемет! Нағыз су білгірісің!":score>=4?"Жарайсың! Жақсы нәтиже!":"Жақсы талпыныс! Қайта байқап көр!"}</h2><p>Мөлдір тамшыға көмектестің. Суды қорғау әрқайсымыздан басталады!</p><div class="stats"><div class="stat"><b>${score}/6</b><span>ЖИНАЛҒАН ҰПАЙ</span></div><div class="stat"><b>${correct}/6</b><span>ДҰРЫС ЖАУАП</span></div><div class="stat"><b>${fmt(elapsed)}</b><span>ЖҰМСАЛҒАН УАҚЫТ</span></div></div><button class="btn primary" id="againBtn">🔄 ҚАЙТА ОЙНАУ</button> <button class="btn" id="homeBtn">🏠 БАСТЫ МӘЗІР</button></div>`;show("result");$("againBtn").onclick=begin;$("homeBtn").onclick=()=>show("home");makeStages("homeStages");updateHistory()}
+function openModal(){ $("modalOverlay").classList.remove("hidden")}
+function closeModal(){$("modalOverlay").classList.add("hidden")}
+function rules(){ $("modalTitle").textContent="📖 Ойын ережесі";$("modalContent").innerHTML=`<div class="rule">1. Мөлдір тамшыға көмектесіп, алты кезеңнен өт.</div><div class="rule">2. Әр кезеңде бір сұраққа жауап бер.</div><div class="rule">3. Дұрыс жауап үшін 1 ұпай аласың.</div><div class="rule">4. Қате жауап болса, дұрыс жауабы мен түсіндірмесін оқы.</div><div class="rule">5. Барлық кезеңді аяқтап, нәтижеңді көр.</div><div class="rule">6. Суды үнемде және табиғатты қорға!</div><p><b>Мақсат:</b> су туралы білімді қызықты ойын арқылы бекіту.</p>`;openModal()}
+function updateHistory(){let h=$("history");h.innerHTML=results.length?results.map(r=>`<tr><td>${r.date}</td><td>${r.score}/6</td><td>${r.time}</td><td>${r.correct}/6</td></tr>`).join(""):'<tr><td colspan="4">Әзірге нәтиже жоқ</td></tr>'}
+function csv(){let rows=[["Күні","Ұпай","Уақыт","Дұрыс жауап"],...results.map(r=>[r.date,r.score,r.time,r.correct])];let data="\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(";")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"}));a.download="su-alemine-sayahat-natizheleri.csv";a.click();URL.revokeObjectURL(a.href)}
+$("startBtn").onclick=begin;$("rulesBtn").onclick=rules;$("homeRulesBtn").onclick=rules;$("modalClose").onclick=closeModal;$("modalOverlay").onclick=e=>{if(e.target===$("modalOverlay"))closeModal()};
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent="🔊 Дыбыс: "+(sound?"қосулы":"сөндірулі")};
+$("teacherBtn").onclick=()=>{$("teacherPanel").classList.toggle("hidden");updateHistory()};$("teacherClose").onclick=()=>$("teacherPanel").classList.add("hidden");
+$("menuBtn").onclick=()=>{if(confirm("Мәзірге оралсаң, ағымдағы ойын аяқталады. Жалғастырасың ба?")){clearInterval(timer);gameStarted=false;show("home")}};
+$("nextBtn").onclick=next;$("prevBtn").onclick=()=>{if(current>0){current--;renderQuestion()}};
+document.querySelectorAll("[data-time]").forEach(b=>b.onclick=()=>{seconds=+b.dataset.time;updateStats()});
+$("pauseBtn").onclick=()=>{paused=true};$("resumeBtn").onclick=()=>{paused=false};$("restartBtn").onclick=()=>{if(confirm("Ойынды қайта бастаймыз ба?"))begin()};
+$("showAnswerBtn").onclick=()=>showCorrect(true);$("hideAnswerBtn").onclick=()=>{if(!answered[current]){$("feedback").className="hidden";$("answers").querySelectorAll("button").forEach(b=>b.disabled=false)}else renderQuestion()};
+$("fullBtn").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()};
+$("csvBtn").onclick=csv;$("clearBtn").onclick=()=>{if(confirm("Барлық сақталған нәтижені өшіресің бе?")){results=[];localStorage.removeItem("waterGameResults");updateHistory()}};
+$("volume").oninput=e=>volume=+e.target.value;
+document.addEventListener("keydown",e=>{if(e.key.toLowerCase()==="m")$("teacherPanel").classList.toggle("hidden");if(e.key==="Escape"){closeModal();$("teacherPanel").classList.add("hidden")}});
+try{results=JSON.parse(localStorage.getItem("waterGameResults")||"[]")}catch(e){results=[]}
+makeStages("homeStages");updateHistory();
+</script>
+</body>
+</html>
